@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/site.js';
+
+const homeServices = services.filter(s =>
+  ['cad-modelling', 'manufacturing-drawings', 'sheet-metal', 'weldment', 'reverse-engineering', 'bom-documentation'].includes(s.id)
+);
+---
+<Base
+  title="Mechanical Design & CAD Drafting Services · ISDE"
+  description="SolidWorks 3D modelling, sheet metal, weldment and fabrication drawings with GD&T. Remote mechanical design for clients worldwide."
+>
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Mechanical design · Nepal → Worldwide</span>
+        <h1>Mechanical design that's ready to build.</h1>
+        <p class="lead">We turn your sketches, photos, old parts and rough ideas into accurate 3D models and clear manufacturing drawings. Our drawings are ready for the fabrication shop, the CNC machine or your client.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact">Request a Quote →</a>
+          <a class="btn btn--ghost" href="/portfolio">See Our Work</a>
+        </div>
+        <ul class="trust">
+          <li>CSWA-certified</li>
+          <li>SolidWorks specialists</li>
+          <li>Australian industry experience</li>
+          <li>NDA on every project</li>
+        </ul>
+      </div>
+
+      <!-- Title-block style panel, like the corner of an engineering drawing -->
+      <div class="title-block" aria-hidden="true">
+        <div class="tb-row tb-head"><span>ISDE</span><span>DWG NO. 0001</span></div>
+        <div class="tb-row"><span class="k">Input</span><span>Sketch · Photo · Old part · PDF · DWG</span></div>
+        <div class="tb-row"><span class="k">Model</span><span>SolidWorks parts &amp; assemblies</span></div>
+        <div class="tb-row"><span class="k">Drawings</span><span>Dimensioned · GD&amp;T · Rev. control</span></div>
+        <div class="tb-row"><span class="k">Output</span><span>SLDPRT · STEP · DWG · DXF · PDF · BOM</span></div>
+        <div class="tb-row tb-split">
+          <span><span class="k">Checked</span> ✓</span>
+          <span><span class="k">NDA</span> Signed</span>
+          <span><span class="k">Rev</span> A</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section">
+    <div class="wrap">
+      <span class="label">What we do</span>
+      <h2>Design services for manufacturers and fabricators</h2>
+      <p class="lead" style="margin-bottom:40px">Every project ends with files your team can use straight away.</p>
+      <div class="cards">
+        {homeServices.map(s => (
+          <a class="card" href={`/services#${s.id}`}>
+            <span class="code">{s.code} /</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a href="/services">See all eight services →</a></p>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <span class="label">Why work with us</span>
+      <h2>Small firm. Direct line. Careful work.</h2>
+      <div class="why">
+        <div>
+          <h3>Drawings the workshop understands</h3>
+          <p>Our founder has worked as a design engineer for an Australian engineering group. He knows what a fabricator needs on the page, and what causes questions and rework.</p>
+        </div>
+        <div>
+          <h3>One engineer, start to finish</h3>
+          <p>You talk directly to the engineer doing the work. No account managers and no handoffs, so nothing gets lost.</p>
+        </div>
+        <div>
+          <h3>Your files stay confidential</h3>
+          <p>We sign an NDA before any files are shared, and we never show client work publicly without written permission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="label">How it works</span>
+        <h2>Four steps from your files to finished drawings</h2>
+        <p class="lead">We are based in Nepal (UTC+5:45). Our working day overlaps with Australian business hours, and work often progresses overnight for clients in Europe and North America.</p>
+        <a class="btn btn--outline" href="/process">Our full process</a>
+      </div>
+      <ol class="steps">
+        <li><strong>Send your files</strong><p>Sketches, photos, PDFs, DWG or STEP, whatever you have.</p></li>
+        <li><strong>Get a fixed quote</strong><p>A clear scope, price and delivery date.</p></li>
+        <li><strong>We model and draft</strong><p>We share progress for your review.</p></li>
+        <li><strong>Receive your files</strong><p>Native files, PDFs and exports, with revisions included.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding: 96px 0 104px; color: #d6dee6; }
+  .hero h1 { color: #fff; max-width: 14ch; }
+  .hero .lead { color: #b6c4d2; margin-bottom: 32px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+  .trust { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.92rem; color: #b6c4d2; }
+  .trust li::before { content: '✓'; color: var(--orange); margin-right: 8px; font-weight: 700; }
+
+  .title-block { border: 1.5px solid #8cc8ea; font-family: var(--font-mono); font-size: 0.82rem; color: #d6e8f4; background: rgba(8, 26, 48, 0.6); }
+  .tb-row { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid rgba(140, 200, 234, 0.45); }
+  .tb-row:last-child { border-bottom: 0; }
+  .tb-row > span { padding: 12px 14px; }
+  .tb-row > span + span { border-left: 1px solid rgba(140, 200, 234, 0.45); }
+  .tb-head { grid-template-columns: 1fr 1fr; background: rgba(10, 142, 207, 0.18); font-weight: 600; letter-spacing: 0.1em; }
+  .tb-split { grid-template-columns: repeat(3, 1fr); }
+  .k { color: #8cc8ea; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin-right: 6px; }
+  .tb-row .k { margin: 0; }
+
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 36px; }
+  .why > div { border-top: 3px solid var(--blue); padding-top: 20px; }
+  .why p { color: var(--steel); margin: 0; }
+
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .why { grid-template-columns: 1fr; }
+  }
+</style>

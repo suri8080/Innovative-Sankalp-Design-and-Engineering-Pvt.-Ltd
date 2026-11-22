@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found · ISDE" description="This page could not be found.">
+  <PageHero label="Error 404" title="This page isn't on the drawing." lead="The page you're looking for has moved or doesn't exist.">
+    <div class="btn-row" style="margin-top:12px">
+      <a class="btn btn--primary" href="/">Back to home</a>
+      <a class="btn btn--ghost" href="/contact">Contact us</a>
+    </div>
+  </PageHero>
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+
+// Founder photo: save it as /public/founder.jpg and set this to true.
+const hasFounderPhoto = false;
+---
+<Base
+  title="About Us · Innovative Sankalp Design & Engineering"
+  description="A mechanical design firm in Kailali, Nepal, founded by a CSWA-certified engineer with Australian industry experience."
+>
+  <PageHero
+    label="About ISDE"
+    title="Engineering from Kailali, built for workshops worldwide."
+  />
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <span class="label">Our story</span>
+        <h2>Determination, on every drawing</h2>
+      </div>
+      <div>
+        <p>Innovative Sankalp Design And Engineering (ISDE) is a registered mechanical design and engineering company based in Attariya, Kailali, in Nepal's Sudurpashchim Province. "Sankalp" means determination, a firm commitment to finish what you start. That is how we approach every drawing.</p>
+        <p>We started ISDE because good mechanical design shouldn't depend on where the engineer sits. Today's tools let a well-trained engineer in Nepal deliver the same quality of model and drawing as one down the road from your workshop, with direct communication, at a fair price.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="mv">
+        <div>
+          <span class="label">Mission</span>
+          <p class="big">To give manufacturers, fabricators and product developers accurate, buildable mechanical designs and clear documentation, delivered remotely with care and honesty.</p>
+        </div>
+        <div>
+          <span class="label">Vision</span>
+          <p class="big">To become a trusted engineering design partner for international clients, and to build a strong base of mechanical design skills in Far-Western Nepal.</p>
+        </div>
+      </div>
+
+      <span class="label" style="margin-top:56px">What we value</span>
+      <div class="cards">
+        <div class="card"><h3>Accuracy first</h3><p>A drawing is only useful if the part fits. We check before we send.</p></div>
+        <div class="card"><h3>Clear communication</h3><p>Plain answers, regular updates and no surprises on price or timing.</p></div>
+        <div class="card"><h3>Confidentiality</h3><p>Your designs belong to you. NDAs are standard, not optional.</p></div>
+        <div class="card"><h3>Practical design</h3><p>We design for how things are actually made: cutting, bending, welding and machining.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap founder">
+      <div>
+        {hasFounderPhoto
+          ? <img src="/founder.jpg" alt="Surendra Mahara, Founder & Director of ISDE" class="founder-photo" />
+          : <div class="ph grid-bg founder-photo">Founder photo<br />coming soon</div>}
+      </div>
+      <div>
+        <span class="label">Meet the founder</span>
+        <h2>Surendra Mahara</h2>
+        <p class="role">Founder &amp; Director</p>
+        <p>I'm a mechanical design engineer and a Certified SolidWorks Associate (CSWA), licensed with the Nepal Engineering Council. I graduated with a Gold Medal in Mechanical Engineering (B.Tech) from RK University, Gujarat.</p>
+        <p>Before starting ISDE, I worked as a Junior Design Engineer with MGL Group, an Australian-based engineering company. There I learned how drawings are really used on the shop floor, and how much time a clear drawing saves. My core work is SolidWorks 3D modelling, reverse engineering, sheet metal and weldment design, GD&amp;T, fabrication drawings and BOM preparation.</p>
+        <p><strong>When you work with ISDE, you work with me directly.</strong></p>
+        <ul class="tag-list" style="margin-top:20px">
+          <li>CSWA</li><li>NEC licensed</li><li>B.Tech Mechanical (Gold Medal)</li><li>SolidWorks</li><li>GD&amp;T</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="registration">
+    <div class="wrap two-col">
+      <div>
+        <span class="label">Registration &amp; verification</span>
+        <h2>A registered company you can check</h2>
+        <p>ISDE is a legally registered private limited company in Nepal. Copies of our registration documents are available on request for vendor registration.</p>
+      </div>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Registered name</th><td>{site.legalName}</td></tr>
+          <tr><th>Company reg. no.</th><td><span class="mono">{site.regNo}</span>, Office of the Company Registrar, Nepal</td></tr>
+          <tr><th>Incorporated</th><td>{site.incorporated}, under the Companies Act, 2006 (2063)</td></tr>
+          <tr><th>PAN</th><td><span class="mono">{site.pan}</span>, Inland Revenue Office, Dhangadhi</td></tr>
+          <tr><th>Registered office</th><td>{site.address}</td></tr>
+          <tr><th>Verify PAN</th><td>Use PAN Search on the <a href="https://ird.gov.np/" target="_blank" rel="noopener">Inland Revenue Department website</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <CtaBand title="Let's talk about your project" text="Send your files and get a clear scope and a fixed price." />
+</Base>
+
+<style>
+  .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .big { font-family: var(--font-head); font-size: 1.45rem; line-height: 1.35; color: var(--navy); font-weight: 500; }
+  .founder { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 56px; align-items: start; }
+  .founder-photo { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .role { font-family: var(--font-mono); font-size: 0.85rem; color: var(--orange-deep); text-transform: uppercase; letter-spacing: 0.1em; margin-top: -8px; }
+  @media (max-width: 860px) { .mv, .founder { grid-template-columns: 1fr; gap: 28px; } .founder-photo { max-width: 340px; } }
+</style>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+
+// To add real images: put files in /public/portfolio/ and set
+// images: ['/portfolio/housing-render.jpg', ...] on a case study.
+const cases = [
+  {
+    title: 'Reverse-engineered housing component',
+    tags: ['Reverse engineering', '3D CAD modelling', 'Manufacturing drawing'],
+    problem: 'The client needed a replacement for a housing component. No drawing or CAD file existed, only the physical part and measurements.',
+    did: "We rebuilt the part in SolidWorks from measurements and photos, with careful attention to mating features, hole patterns and wall thicknesses. Where a dimension couldn't be measured with confidence, we flagged it and confirmed it with the client before finalising.",
+    result: 'An editable 3D model and a fully dimensioned manufacturing drawing, ready to quote and make.',
+    images: [],
+    placeholders: ['Housing render', 'Drawing sheet'],
+  },
+  {
+    title: 'CNC mandrel-bent tube frame',
+    tags: ['3D CAD modelling', 'Fabrication drawings'],
+    problem: 'The client needed a tube frame produced on a CNC mandrel bender, with bends that the tooling could actually make.',
+    did: 'We modelled the frame as a swept tube path, set bend radii to suit the tooling, and checked the spacing between bends. We then prepared drawings with bend data for production.',
+    result: 'A production-ready model and drawing set for the bent tube frame.',
+    images: [],
+    placeholders: ['Tube frame render', 'Bend table'],
+  },
+  {
+    title: 'Weldment frame with cut list',
+    tags: ['Weldment design', 'Fabrication drawings', 'BOM'],
+    problem: 'The fabricator needed a structural frame they could cut and weld straight from the drawings, without measuring off the model.',
+    did: 'We designed the frame as a SolidWorks weldment from standard sections, with end treatments set for clean fit-up. We generated a cut list with lengths and angles and added weld symbols to the drawings.',
+    result: 'A complete fabrication pack: frame drawings, a cut list and a BOM.',
+    images: [],
+    placeholders: ['Frame render', 'Cut list'],
+  },
+];
+---
+<Base
+  title="Portfolio & Case Studies · ISDE"
+  description="Selected mechanical design projects: reverse engineering, tube frames and weldment frames with cut lists."
+>
+  <PageHero
+    label="Portfolio"
+    title="Selected work"
+    lead="Most of our work is under NDA, so client names, exact dimensions and sensitive details are left out. These case studies show how we approach a job."
+  >
+    <p style="margin-top:8px;color:#b6c4d2">Want to see more? <a href={site.bookingLink || '/contact'} style="color:#8cc8ea">Book a short call</a> and I'll walk you through further examples on screen.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      {cases.map((c, i) => (
+        <article class="case">
+          <div class="case-media">
+            {c.images.length
+              ? c.images.map(src => <img src={src} alt={c.title} loading="lazy" />)
+              : c.placeholders.map(p => <div class="ph grid-bg">{p}<br />image coming soon</div>)}
+          </div>
+          <div class="case-body">
+            <span class="label">Case study {String(i + 1).padStart(2, '0')}</span>
+            <h2>{c.title}</h2>
+            <ul class="tag-list">{c.tags.map(t => <li>{t}</li>)}</ul>
+            <h3>The problem</h3>
+            <p>{c.problem}</p>
+            <h3>What we did</h3>
+            <p>{c.did}</p>
+            <h3>The result</h3>
+            <p>{c.result}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Have a similar project?" />
+</Base>
+
+<style>
+  .case { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); }
+  .case:first-child { border-top: 0; padding-top: 0; }
+  .case-media { display: grid; gap: 14px; align-content: start; }
+  .case-media img { border-radius: var(--radius); border: 1px solid var(--line); }
+  .case-body h2 { font-size: 1.9rem; }
+  .case-body h3 { font-size: 1.05rem; margin: 22px 0 6px; color: var(--blue-deep); }
+  .case-body p { color: var(--ink); margin: 0; }
+  .tag-list { margin-top: 4px; }
+  @media (max-width: 860px) { .case { grid-template-columns: 1fr; gap: 24px; } }
+</style>

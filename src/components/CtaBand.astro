@@ -1,0 +1,15 @@
+---
+const {
+  title = 'Have a part, a sketch or a drawing that needs fixing?',
+  text = "Send it over. We'll reply with a clear scope and a fixed price.",
+} = Astro.props;
+---
+<section class="cta-band grid-bg">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="btn btn--primary" href="/contact">Request a Quote →</a>
+  </div>
+</section>

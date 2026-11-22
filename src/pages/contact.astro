@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, services } from '../data/site.js';
+
+const countries = ['Australia', 'New Zealand', 'Nepal', 'India', 'United Kingdom', 'United States', 'Canada', 'Germany', 'United Arab Emirates', 'Other'];
+
+const faqs = [
+  ['How much does a project cost?', "Every project gets a fixed quote based on its scope. A single simple part drawing costs much less than a full assembly with a fabrication pack. Send your files and we'll give you an exact price, with no obligation."],
+  ['How fast can you deliver?', 'Simple parts and drawing conversions are often turned around in a few working days. Assemblies and full fabrication packs take longer. The delivery date is written into every quote.'],
+  ['What if I only have a sketch or a photo?', "That's fine, and very common. We'll ask for a few key measurements and build from there. Any dimension we have to assume is clearly marked for you to confirm."],
+  ['Will my designs stay confidential?', 'Yes. We sign NDAs as standard, use your files only for your project, and never publish your work without written permission.'],
+  ['Which CAD software do you use?', 'SolidWorks, which is our main tool. We deliver neutral formats (STEP, IGES, DWG, DXF), so the files open in almost any CAD system.'],
+  ['How many revisions are included?', "The number of revision rounds is stated in every quote. If the brief itself changes, we'll agree any extra work with you before we do it."],
+  ['How do I pay?', 'Payment terms are set out in each quote. We invoice in USD or AUD, paid by international bank transfer.'],
+  ['Can you work to our drawing standard and title block?', "Yes. Send us your template or a sample drawing and we'll match it."],
+];
+---
+<Base
+  title="Request a Quote · ISDE"
+  description="Send your sketches, photos or CAD files and get a fixed quote for your mechanical design or drafting project."
+>
+  <PageHero
+    label="Contact"
+    title="Tell us about your project"
+    lead="Fill in the form and share your files. We'll reply within one working day with questions or a fixed quote. Prefer to talk first? Message us on WhatsApp."
+  />
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form class="form" id="quoteForm" novalidate>
+        <input type="hidden" name="access_key" value={site.web3formsKey} />
+        <input type="hidden" name="subject" value="New quote request from innovativesankalp.com.np" />
+        <input type="hidden" name="from_name" value="ISDE Website" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="form-row">
+          <div class="field"><label for="name">Full name <span class="req">*</span></label><input id="name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email" /><small>We'll send the quote here</small></div>
+          <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" autocomplete="tel" /><small>Include the country code</small></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <select id="country" name="country" required>
+              <option value="">Select…</option>
+              {countries.map(c => <option>{c}</option>)}
+            </select>
+            <small>Helps us plan around your time zone</small>
+          </div>
+          <div class="field">
+            <label for="service">Service needed <span class="req">*</span></label>
+            <select id="service" name="service" required>
+              <option value="">Select…</option>
+              {services.map(s => <option>{s.title}</option>)}
+              <option>Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Project description <span class="req">*</span></label>
+          <textarea id="description" name="description" rows="6" required></textarea>
+          <small>What is it, what does it do, how will it be made, how many?</small>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="files">Link to your files</label>
+            <input id="files" name="file_link" type="url" placeholder="https://drive.google.com/…" />
+            <small>Google Drive, Dropbox or WeTransfer link to sketches, photos, PDF, DWG or STEP files</small>
+          </div>
+          <div class="field"><label for="deadline">Deadline</label><input id="deadline" name="deadline" type="date" /></div>
+        </div>
+        <label class="check"><input type="checkbox" name="nda_first" value="Yes" /> I'd like to sign an NDA before sending files</label>
+
+        <div class="form-status" id="formStatus" role="status"></div>
+        <div><button class="btn btn--primary" type="submit" id="submitBtn">Send my project →</button></div>
+      </form>
+
+      <aside class="contact-side">
+        <div class="side-block">
+          <span class="label">Direct contact</span>
+          <p><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><strong>Phone / WhatsApp</strong><br /><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a></p>
+          <p><a class="btn btn--outline" href={site.whatsappLink} target="_blank" rel="noopener">Message on WhatsApp</a></p>
+          {site.bookingLink && <p><a href={site.bookingLink} target="_blank" rel="noopener">Book a call →</a></p>}
+        </div>
+        <div class="side-block">
+          <span class="label">Office</span>
+          <p>{site.address}</p>
+          <p><strong>Working hours</strong><br />{site.hours}</p>
+        </div>
+        <div class="side-block">
+          <span class="label">Confidential files?</span>
+          <p>Download our mutual NDA, sign it and send it with your enquiry.</p>
+          <p><a href="/ISDE-Mutual-NDA.pdf" download>Mutual NDA (PDF) ↓</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap faq-wrap">
+      <div>
+        <span class="label">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('quoteForm') as HTMLFormElement;
+  const statusEl = document.getElementById('formStatus')!;
+  const btn = document.getElementById('submitBtn') as HTMLButtonElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.className = 'form-status';
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json();
+      if (data.success) {
+        form.reset();
+        statusEl.textContent = "Thank you, we've received your project. You'll hear from us within one working day. If it's urgent, message us on WhatsApp.";
+        statusEl.className = 'form-status ok';
+      } else {
+        throw new Error(data.message);
+      }
+    } catch {
+      statusEl.textContent = 'Sorry, the form could not be sent. Please email info@innovativesankalp.com.np or message us on WhatsApp.';
+      statusEl.className = 'form-status err';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send my project →';
+    }
+  });
+</script>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+  .contact-side { display: grid; gap: 20px; }
+  .side-block { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .side-block p:last-child { margin-bottom: 0; }
+  .faq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+  @media (max-width: 920px) { .contact-grid, .faq-wrap { grid-template-columns: 1fr; } }
+</style>
