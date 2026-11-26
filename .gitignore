@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env
+
+# Images downloaded from the ISDE server at build time
+public/media/

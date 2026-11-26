@@ -2,32 +2,23 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { getContent } from '../lib/content.js';
+
+const c = await getContent();
+const p = c.process;
 ---
-<Base
-  title="Our Design Process · ISDE"
-  description="How we take a project from brief to approved drawings: scoping, modelling, review, revisions and delivery."
->
-  <PageHero
-    label="How we work"
-    title="From your brief to approved drawings"
-    lead="A simple, predictable process, so you always know what's happening and what it costs."
-  />
+<Base title={p.seoTitle} description={p.seoDescription}>
+  <PageHero label="How we work" title={p.heroTitle} lead={p.heroLead} />
 
   <section class="section">
     <div class="wrap two-col">
       <div>
         <span class="label">Our process</span>
-        <h2>Seven steps, no surprises</h2>
-        <p class="lead">No work starts until you have approved a written quote with the scope, price and delivery date.</p>
+        <h2>{p.stepsTitle}</h2>
+        <p class="lead">{p.stepsLead}</p>
       </div>
       <ol class="steps">
-        <li><strong>Send your brief</strong><p>Upload whatever you have: sketches, photos, measurements, PDFs or CAD files. Tell us what the part or assembly needs to do and how it will be made.</p></li>
-        <li><strong>Scope and fixed quote</strong><p>We review the files, ask any questions, and send a written quote with the scope, deliverables, price and delivery date.</p></li>
-        <li><strong>NDA and kick-off</strong><p>We sign your NDA (or ours) before any sensitive files are shared, and confirm drawing standards, units and your title block.</p></li>
-        <li><strong>Design and modelling</strong><p>We build the 3D model and share a progress preview so you can catch issues early.</p></li>
-        <li><strong>Drawings and internal check</strong><p>We prepare the drawings and check them against a review checklist covering dimensions, tolerances, notes and the BOM before you see them.</p></li>
-        <li><strong>Your review and revisions</strong><p>You mark up the drawings and we revise. The number of revision rounds is stated in every quote.</p></li>
-        <li><strong>Final delivery</strong><p>You receive native files, PDFs and the exports you need, named and organised for your system.</p></li>
+        {p.steps.map(st => <li><strong>{st.title}</strong><p>{st.text}</p></li>)}
       </ol>
     </div>
   </section>
@@ -39,26 +30,22 @@ import CtaBand from '../components/CtaBand.astro';
       <div class="detail-grid">
         <div>
           <h3>Files we accept</h3>
-          <ul class="tag-list">
-            {['SLDPRT / SLDASM', 'STEP', 'IGES', 'STL', 'DWG', 'DXF', 'PDF', 'JPG / PNG photos', 'Hand sketches'].map(t => <li>{t}</li>)}
-          </ul>
+          <ul class="tag-list">{p.accept.map(t => <li>{t}</li>)}</ul>
           <h3 style="margin-top:28px">Files we deliver</h3>
-          <ul class="tag-list">
-            {['SolidWorks native', 'STEP', 'IGES', 'DWG', 'DXF (laser-ready flat patterns)', 'PDF drawings', 'Excel BOMs'].map(t => <li>{t}</li>)}
-          </ul>
+          <ul class="tag-list">{p.deliver.map(t => <li>{t}</li>)}</ul>
         </div>
         <div>
           <h3>Standards and units</h3>
-          <p>We work in metric or imperial units. We follow your company drawing standard and title block where you have one, and ASME Y14.5 for GD&amp;T.</p>
+          <p>{p.standards}</p>
           <h3>Confidentiality</h3>
-          <p>Your files are used only for your project. We sign NDAs as standard and share files through secure, access-controlled links. We never publish client work without written permission.</p>
+          <p>{p.confidentiality}</p>
           <p><a class="btn btn--outline" href="/ISDE-Mutual-NDA.pdf" download>Download our mutual NDA (PDF)</a></p>
         </div>
         <div>
           <h3>Communication and time zones</h3>
-          <p>We are in Nepal (UTC+5:45). We aim to reply within one working day, by email, WhatsApp or video call. Our day overlaps with Australian afternoons, and European and US clients often find the work has moved forward overnight.</p>
+          <p>{p.communication}</p>
           <h3>Payment</h3>
-          <p>Payment terms are set out in each quote. We invoice in USD or AUD, paid by international bank transfer.</p>
+          <p>{p.payment}</p>
         </div>
       </div>
     </div>
@@ -70,6 +57,6 @@ import CtaBand from '../components/CtaBand.astro';
 <style>
   .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 32px; }
   .detail-grid h3 { font-size: 1.15rem; margin-top: 4px; }
-  .detail-grid p { color: var(--steel); }
+  .detail-grid p { color: var(--steel); white-space: pre-line; }
   @media (max-width: 920px) { .detail-grid { grid-template-columns: 1fr; } }
 </style>

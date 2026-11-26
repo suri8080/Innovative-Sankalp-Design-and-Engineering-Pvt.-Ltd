@@ -5,19 +5,19 @@ It's a fast static site now, and it can grow later (client login, dashboards, fi
 
 ## Where to edit things
 
-| What you want to change | File |
+**Text, photos, services, portfolio, FAQ, blog and company details** are edited in your admin, not in these files:
+https://api.innovativesankalp.com.np/admin/website (or http://127.0.0.1:3000/admin/website while testing). Click **Publish** there to update the live site.
+
+Only design and layout live in these files:
+
+| What | File |
 | --- | --- |
-| Email, phone, address, hours, LinkedIn, booking link, form key | `src/data/site.js` |
-| The 8 services (titles and text) | `src/data/site.js` |
-| Home page | `src/pages/index.astro` |
-| About page (founder text, registration table) | `src/pages/about.astro` |
-| Services page layout | `src/pages/services.astro` |
-| Portfolio case studies and images | `src/pages/portfolio.astro` |
-| How We Work page | `src/pages/process.astro` |
-| Contact form and FAQ | `src/pages/contact.astro` |
 | Colours and fonts | `src/styles/global.css` (top of file) |
-| Header and footer | `src/layouts/Base.astro` |
-| Images, logo, NDA PDF | `public/` folder |
+| Header and footer layout | `src/layouts/Base.astro` |
+| Page layouts | `src/pages/*.astro` |
+| Menu items, server address, upload limits | `src/data/site.js` |
+| Logo, favicon, NDA PDF | `public/` folder |
+| Saved copy of the content (used if the server is offline during a build) | `src/data/content.json`, updated automatically by `npm run build` |
 
 ## Run it on your computer
 
@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321 in your browser. Every time you save a file, the page updates.
+Open http://localhost:4321 in your browser. Every time you save a file, the page updates. With your server running (`docker compose up -d`), edits you save in the admin show up when you refresh.
 
 ## Put it live (Cloudflare Pages)
 
@@ -42,10 +42,9 @@ After that, every push to GitHub updates the live site automatically.
 
 ## Before launch: to-do
 
-- [ ] Get a free Web3Forms key at https://web3forms.com and paste it into `web3formsKey` in `src/data/site.js` (until then, the contact form won't send)
-- [ ] Confirm the email address `info@innovativesankalp.com.np` exists and receives mail
-- [ ] Confirm working hours in `src/data/site.js`
-- [ ] Add LinkedIn, Upwork and booking links (or leave them empty to hide them)
-- [ ] Add your photo as `public/founder.jpg`, then set `hasFounderPhoto = true` in `src/pages/about.astro`
-- [ ] Add NDA-safe project images to `public/portfolio/` and list them in `src/pages/portfolio.astro`
-- [ ] Check the promises on the site match how you work: "reply within one working day", invoicing in USD/AUD by bank transfer, ASME Y14.5 for GD&T
+- [ ] Set up the server (see the `isde-server` README) so `https://api.innovativesankalp.com.np` is running. The contact form, client portal and content all come from it.
+- [ ] Connect the Publish button (`CF_DEPLOY_HOOK` in the server's `.env`).
+- [ ] In Admin → Website → Company details: confirm the email, working hours, and LinkedIn/Upwork/booking links.
+- [ ] In Admin → Website → About page: upload your founder photo.
+- [ ] In Admin → Website → Portfolio: add NDA-safe project images.
+- [ ] Check the promises on the site match how you work: "reply within one working day", invoicing in USD/AUD by bank transfer, ASME Y14.5 for GD&T.

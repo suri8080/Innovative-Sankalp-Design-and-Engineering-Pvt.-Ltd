@@ -1,9 +1,12 @@
 ---
 // Shared layout: <head>, header, footer. Every page uses this.
 import '../styles/global.css';
-import { site, nav, services } from '../data/site.js';
+import { site, nav } from '../data/site.js';
+import { getContent } from '../lib/content.js';
 
 const { title, description } = Astro.props;
+const c = await getContent();
+const s = c.settings;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const year = new Date().getFullYear();
@@ -11,12 +14,12 @@ const year = new Date().getFullYear();
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: site.legalName,
-  alternateName: site.name,
+  name: s.legalName,
+  alternateName: s.name,
   url: site.url,
   logo: `${site.url}/logo-icon-512.png`,
-  email: site.email,
-  telephone: site.phoneLink,
+  email: s.email,
+  telephone: s.phoneLink,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Ward No. 1, Attariya',
@@ -25,7 +28,7 @@ const schema = {
     addressCountry: 'NP',
   },
   areaServed: 'Worldwide',
-  description: site.tagline,
+  description: s.tagline,
 };
 ---
 <!doctype html>
@@ -55,7 +58,7 @@ const schema = {
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <a class="brand" href="/" aria-label={`${s.name} home`}>
         <img src="/logo-icon.png" alt="" width="44" height="44" />
         <span class="brand-text">
           <strong>INNOVATIVE <span>SANKALP</span></strong>
@@ -67,6 +70,7 @@ const schema = {
         {nav.filter(n => n.href !== '/contact').map(item => (
           <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
         ))}
+        <a class="portal-link" href={site.portalUrl}>Client login</a>
         <a class="btn btn--primary" href="/contact">Request a Quote</a>
       </nav>
     </div>
@@ -84,28 +88,29 @@ const schema = {
             <img src="/logo-icon.png" alt="" width="40" height="40" />
             <span class="brand-text"><strong style="color:#fff">INNOVATIVE <span>SANKALP</span></strong><small style="color:#9fb0c1">Design &amp; Engineering</small></span>
           </a>
-          <p>{site.legalName} is a mechanical design and engineering firm based in Attariya, Kailali, Nepal. We work with clients worldwide.</p>
-          <p class="mono">Reg. No. {site.regNo} · PAN {site.pan}</p>
+          <p>{s.footerText}</p>
+          <p class="mono">Reg. No. {s.regNo} · PAN {s.pan}</p>
         </div>
         <div>
           <h4>Services</h4>
           <ul>
-            {services.slice(0, 6).map(s => <li><a href={`/services#${s.id}`}>{s.title}</a></li>)}
+            {c.services.slice(0, 6).map(sv => <li><a href={`/services#${sv.slug}`}>{sv.title}</a></li>)}
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a> · <a href={site.whatsappLink}>WhatsApp</a></li>
-            <li>{site.address}</li>
-            {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
-            {site.upwork && <li><a href={site.upwork}>Upwork</a></li>}
+            <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
+            <li><a href={`tel:${s.phoneLink}`}>{s.phoneDisplay}</a> · <a href={s.whatsappLink}>WhatsApp</a></li>
+            <li>{s.address}</li>
+            {s.linkedin && <li><a href={s.linkedin}>LinkedIn</a></li>}
+            {s.upwork && <li><a href={s.upwork}>Upwork</a></li>}
+            <li><a href={site.portalUrl}>Client portal login</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© {year} {site.legalName}. All rights reserved.</span>
+        <span>© {year} {s.legalName}. All rights reserved.</span>
         <span>Nepal (UTC+5:45) · Working with clients worldwide</span>
       </div>
     </div>

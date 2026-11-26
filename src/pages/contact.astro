@@ -1,37 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, services } from '../data/site.js';
+import { site } from '../data/site.js';
+import { getContent } from '../lib/content.js';
 
-const countries = ['Australia', 'New Zealand', 'Nepal', 'India', 'United Kingdom', 'United States', 'Canada', 'Germany', 'United Arab Emirates', 'Other'];
-
-const faqs = [
-  ['How much does a project cost?', "Every project gets a fixed quote based on its scope. A single simple part drawing costs much less than a full assembly with a fabrication pack. Send your files and we'll give you an exact price, with no obligation."],
-  ['How fast can you deliver?', 'Simple parts and drawing conversions are often turned around in a few working days. Assemblies and full fabrication packs take longer. The delivery date is written into every quote.'],
-  ['What if I only have a sketch or a photo?', "That's fine, and very common. We'll ask for a few key measurements and build from there. Any dimension we have to assume is clearly marked for you to confirm."],
-  ['Will my designs stay confidential?', 'Yes. We sign NDAs as standard, use your files only for your project, and never publish your work without written permission.'],
-  ['Which CAD software do you use?', 'SolidWorks, which is our main tool. We deliver neutral formats (STEP, IGES, DWG, DXF), so the files open in almost any CAD system.'],
-  ['How many revisions are included?', "The number of revision rounds is stated in every quote. If the brief itself changes, we'll agree any extra work with you before we do it."],
-  ['How do I pay?', 'Payment terms are set out in each quote. We invoice in USD or AUD, paid by international bank transfer.'],
-  ['Can you work to our drawing standard and title block?', "Yes. Send us your template or a sample drawing and we'll match it."],
-];
+const c = await getContent();
+const pg = c.contact;
+const s = c.settings;
+const accept = '.step,.stp,.iges,.igs,.stl,.dwg,.dxf,.pdf,.jpg,.jpeg,.png,.sldprt,.sldasm,.slddrw,.x_t,.x_b,.zip,.xlsx,.xls,.docx,.doc,.txt';
 ---
-<Base
-  title="Request a Quote · ISDE"
-  description="Send your sketches, photos or CAD files and get a fixed quote for your mechanical design or drafting project."
->
-  <PageHero
-    label="Contact"
-    title="Tell us about your project"
-    lead="Fill in the form and share your files. We'll reply within one working day with questions or a fixed quote. Prefer to talk first? Message us on WhatsApp."
-  />
+<Base title={pg.seoTitle} description={pg.seoDescription}>
+  <PageHero label="Contact" title={pg.heroTitle} lead={pg.heroLead} />
 
   <section class="section">
     <div class="wrap contact-grid">
-      <form class="form" id="quoteForm" novalidate>
-        <input type="hidden" name="access_key" value={site.web3formsKey} />
-        <input type="hidden" name="subject" value="New quote request from innovativesankalp.com.np" />
-        <input type="hidden" name="from_name" value="ISDE Website" />
+      <form class="form" id="quoteForm" novalidate data-api={site.apiUrl} data-email={s.email} data-success={pg.successMessage}>
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 
         <div class="form-row">
@@ -47,7 +30,7 @@ const faqs = [
             <label for="country">Country <span class="req">*</span></label>
             <select id="country" name="country" required>
               <option value="">Select…</option>
-              {countries.map(c => <option>{c}</option>)}
+              {pg.countries.map(ct => <option>{ct}</option>)}
             </select>
             <small>Helps us plan around your time zone</small>
           </div>
@@ -55,7 +38,7 @@ const faqs = [
             <label for="service">Service needed <span class="req">*</span></label>
             <select id="service" name="service" required>
               <option value="">Select…</option>
-              {services.map(s => <option>{s.title}</option>)}
+              {c.services.map(sv => <option>{sv.title}</option>)}
               <option>Not sure</option>
             </select>
           </div>
@@ -65,11 +48,16 @@ const faqs = [
           <textarea id="description" name="description" rows="6" required></textarea>
           <small>What is it, what does it do, how will it be made, how many?</small>
         </div>
+        <div class="field">
+          <label for="files">Attach files</label>
+          <input id="files" name="files" type="file" multiple accept={accept} data-max-files={site.maxFiles} data-max-mb={site.maxFileMb} />
+          <small>Up to {site.maxFiles} files, {site.maxFileMb} MB each: STEP, IGES, STL, DWG, DXF, PDF, photos, SolidWorks or ZIP</small>
+        </div>
         <div class="form-row">
           <div class="field">
-            <label for="files">Link to your files</label>
-            <input id="files" name="file_link" type="url" placeholder="https://drive.google.com/…" />
-            <small>Google Drive, Dropbox or WeTransfer link to sketches, photos, PDF, DWG or STEP files</small>
+            <label for="file_link">Or link to larger files</label>
+            <input id="file_link" name="file_link" type="url" placeholder="https://drive.google.com/…" />
+            <small>Google Drive, Dropbox or WeTransfer</small>
           </div>
           <div class="field"><label for="deadline">Deadline</label><input id="deadline" name="deadline" type="date" /></div>
         </div>
@@ -82,15 +70,15 @@ const faqs = [
       <aside class="contact-side">
         <div class="side-block">
           <span class="label">Direct contact</span>
-          <p><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p><strong>Phone / WhatsApp</strong><br /><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a></p>
-          <p><a class="btn btn--outline" href={site.whatsappLink} target="_blank" rel="noopener">Message on WhatsApp</a></p>
-          {site.bookingLink && <p><a href={site.bookingLink} target="_blank" rel="noopener">Book a call →</a></p>}
+          <p><strong>Email</strong><br /><a href={`mailto:${s.email}`}>{s.email}</a></p>
+          <p><strong>Phone / WhatsApp</strong><br /><a href={`tel:${s.phoneLink}`}>{s.phoneDisplay}</a></p>
+          <p><a class="btn btn--outline" href={s.whatsappLink} target="_blank" rel="noopener">Message on WhatsApp</a></p>
+          {s.bookingLink && <p><a href={s.bookingLink} target="_blank" rel="noopener">Book a call →</a></p>}
         </div>
         <div class="side-block">
           <span class="label">Office</span>
-          <p>{site.address}</p>
-          <p><strong>Working hours</strong><br />{site.hours}</p>
+          <p>{s.address}</p>
+          <p><strong>Working hours</strong><br />{s.hours}</p>
         </div>
         <div class="side-block">
           <span class="label">Confidential files?</span>
@@ -108,7 +96,7 @@ const faqs = [
         <h2>Common questions</h2>
       </div>
       <div class="faq">
-        {faqs.map(([q, a]) => (
+        {c.faqs.map(({ question: q, answer: a }) => (
           <details>
             <summary>{q}</summary>
             <p>{a}</p>
@@ -123,6 +111,16 @@ const faqs = [
   const form = document.getElementById('quoteForm') as HTMLFormElement;
   const statusEl = document.getElementById('formStatus')!;
   const btn = document.getElementById('submitBtn') as HTMLButtonElement;
+  const fileInput = document.getElementById('files') as HTMLInputElement;
+  const api = form.dataset.api;
+  const email = form.dataset.email;
+  const maxFiles = Number(fileInput.dataset.maxFiles);
+  const maxMb = Number(fileInput.dataset.maxMb);
+
+  const show = (msg: string, ok: boolean) => {
+    statusEl.textContent = msg;
+    statusEl.className = 'form-status ' + (ok ? 'ok' : 'err');
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -131,25 +129,29 @@ const faqs = [
       form.reportValidity();
       return;
     }
+    const files = Array.from(fileInput.files || []);
+    if (files.length > maxFiles) return show(`Please attach up to ${maxFiles} files, or share a link instead.`, false);
+    const big = files.find(f => f.size > maxMb * 1024 * 1024);
+    if (big) return show(`"${big.name}" is larger than ${maxMb} MB. Please share it as a link instead.`, false);
+
     btn.disabled = true;
-    btn.textContent = 'Sending…';
+    btn.textContent = files.length ? 'Uploading…' : 'Sending…';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch(`${api}/api/quote`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
       });
-      const data = await res.json();
-      if (data.success) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
         form.reset();
-        statusEl.textContent = "Thank you, we've received your project. You'll hear from us within one working day. If it's urgent, message us on WhatsApp.";
-        statusEl.className = 'form-status ok';
+        const msg = form.dataset.success || "Thank you, we've received your project.";
+        show(`${msg} Your reference is ${data.reference}.`, true);
       } else {
-        throw new Error(data.message);
+        show(data.message || `Sorry, the form could not be sent. Please email ${email} or message us on WhatsApp.`, false);
       }
     } catch {
-      statusEl.textContent = 'Sorry, the form could not be sent. Please email info@innovativesankalp.com.np or message us on WhatsApp.';
-      statusEl.className = 'form-status err';
+      show(`Sorry, the form could not be sent. Please email ${email} or message us on WhatsApp.`, false);
     } finally {
       btn.disabled = false;
       btn.textContent = 'Send my project →';

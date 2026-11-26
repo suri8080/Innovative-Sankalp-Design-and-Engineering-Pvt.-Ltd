@@ -2,44 +2,39 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { services } from '../data/site.js';
+import { getContent, pad2 } from '../lib/content.js';
+
+const c = await getContent();
+const pg = c.servicesPage;
 ---
-<Base
-  title="CAD, Sheet Metal & Weldment Design Services · ISDE"
-  description="3D CAD modelling, 2D manufacturing drawings, sheet metal, weldments, reverse engineering and BOM preparation."
->
-  <PageHero
-    label="Services"
-    title="What we design"
-    lead="Every project ends with files your team can use straight away: native SolidWorks files, PDFs and the exports your machines need."
-  />
+<Base title={pg.seoTitle} description={pg.seoDescription}>
+  <PageHero label="Services" title={pg.heroTitle} lead={pg.heroLead} />
 
   <section class="section">
     <div class="wrap">
       <nav class="jump" aria-label="Services on this page">
-        {services.map(s => <a href={`#${s.id}`}><span>{s.code}</span> {s.title}</a>)}
+        {c.services.map(s => <a href={`#${s.slug}`}><span>{pad2(s.order)}</span> {s.title}</a>)}
       </nav>
 
-      {services.map(s => (
-        <article class="service" id={s.id}>
-          <div class="service-num">{s.code}</div>
+      {c.services.map(s => (
+        <article class="service" id={s.slug}>
+          <div class="service-num">{pad2(s.order)}</div>
           <div>
             <h2>{s.title}</h2>
             <p>{s.body}</p>
-            <div class="receive">
-              <span class="label">You receive</span>
-              <p>{s.receive}</p>
-            </div>
+            {s.receive && (
+              <div class="receive">
+                <span class="label">You receive</span>
+                <p>{s.receive}</p>
+              </div>
+            )}
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <CtaBand
-    title="Not sure which service you need?"
-    text="Send us what you have and we'll tell you."
-  />
+  <CtaBand title={pg.bottomTitle} text={pg.bottomText} />
 </Base>
 
 <style>
@@ -50,7 +45,7 @@ import { services } from '../data/site.js';
 
   .service { display: grid; grid-template-columns: 120px 1fr; gap: 32px; padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
   .service h2 { font-size: 1.9rem; }
-  .service p { max-width: 70ch; }
+  .service p { max-width: 70ch; white-space: pre-line; }
   .service-num { font-family: var(--font-mono); font-size: 2.6rem; font-weight: 600; color: var(--blue); line-height: 1; }
   .receive { background: var(--paper); border-left: 3px solid var(--orange); padding: 16px 20px; margin-top: 18px; border-radius: 0 4px 4px 0; max-width: 70ch; }
   .receive .label { margin-bottom: 6px; }

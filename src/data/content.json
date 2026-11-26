@@ -1,0 +1,401 @@
+{
+  "settings": {
+    "name": "Innovative Sankalp Design & Engineering",
+    "shortName": "ISDE",
+    "legalName": "Innovative Sankalp Design And Engineering Private Limited",
+    "tagline": "Mechanical design and engineering drawings, ready for the shop floor.",
+    "email": "info@innovativesankalp.com.np",
+    "phoneDisplay": "+977 976-809-3939",
+    "phoneLink": "+9779768093939",
+    "whatsappLink": "https://wa.me/9779768093939",
+    "address": "Ward No. 1, Attariya, Godawari Municipality, Kailali, Sudurpashchim Province, Nepal",
+    "hours": "Sunday to Friday, 10:00–18:00 Nepal time (UTC+5:45)",
+    "regNo": "396352/82/83",
+    "pan": "623658026",
+    "incorporated": "15 July 2026 (31 Asar 2083)",
+    "linkedin": "",
+    "upwork": "",
+    "bookingLink": "",
+    "footerText": "Innovative Sankalp Design And Engineering Private Limited is a mechanical design and engineering firm based in Attariya, Kailali, Nepal. We work with clients worldwide."
+  },
+  "home": {
+    "seoTitle": "Mechanical Design & CAD Drafting Services · ISDE",
+    "seoDescription": "SolidWorks 3D modelling, sheet metal, weldment and fabrication drawings with GD&T. Remote mechanical design for clients worldwide.",
+    "heroLabel": "Mechanical design · Nepal → Worldwide",
+    "heroTitle": "Mechanical design that's ready to build.",
+    "heroLead": "We turn your sketches, photos, old parts and rough ideas into accurate 3D models and clear manufacturing drawings. Our drawings are ready for the fabrication shop, the CNC machine or your client.",
+    "trust": [
+      "CSWA-certified",
+      "SolidWorks specialists",
+      "Australian industry experience",
+      "NDA on every project"
+    ],
+    "servicesTitle": "Design services for manufacturers and fabricators",
+    "servicesLead": "Every project ends with files your team can use straight away.",
+    "whyTitle": "Small firm. Direct line. Careful work.",
+    "why": [
+      {
+        "title": "Drawings the workshop understands",
+        "text": "Our founder has worked as a design engineer for an Australian engineering group. He knows what a fabricator needs on the page, and what causes questions and rework."
+      },
+      {
+        "title": "One engineer, start to finish",
+        "text": "You talk directly to the engineer doing the work. No account managers and no handoffs, so nothing gets lost."
+      },
+      {
+        "title": "Your files stay confidential",
+        "text": "We sign an NDA before any files are shared, and we never show client work publicly without written permission."
+      }
+    ],
+    "howTitle": "Four steps from your files to finished drawings",
+    "howLead": "We are based in Nepal (UTC+5:45). Our working day overlaps with Australian business hours, and work often progresses overnight for clients in Europe and North America.",
+    "steps": [
+      {
+        "title": "Send your files",
+        "text": "Sketches, photos, PDFs, DWG or STEP, whatever you have."
+      },
+      {
+        "title": "Get a fixed quote",
+        "text": "A clear scope, price and delivery date."
+      },
+      {
+        "title": "We model and draft",
+        "text": "We share progress for your review."
+      },
+      {
+        "title": "Receive your files",
+        "text": "Native files, PDFs and exports, with revisions included."
+      }
+    ],
+    "ctaTitle": "Have a part, a sketch or a drawing that needs fixing?",
+    "ctaText": "Send it over. We'll reply with a clear scope and a fixed price."
+  },
+  "servicesPage": {
+    "seoTitle": "CAD, Sheet Metal & Weldment Design Services · ISDE",
+    "seoDescription": "3D CAD modelling, 2D manufacturing drawings, sheet metal, weldments, reverse engineering and BOM preparation.",
+    "heroTitle": "What we design",
+    "heroLead": "Every project ends with files your team can use straight away: native SolidWorks files, PDFs and the exports your machines need.",
+    "bottomTitle": "Not sure which service you need?",
+    "bottomText": "Send us what you have and we'll tell you."
+  },
+  "portfolioPage": {
+    "seoTitle": "Portfolio & Case Studies · ISDE",
+    "seoDescription": "Selected mechanical design projects: reverse engineering, tube frames and weldment frames with cut lists.",
+    "heroTitle": "Selected work",
+    "heroLead": "Most of our work is under NDA, so client names, exact dimensions and sensitive details are left out. These case studies show how we approach a job.",
+    "moreText": "Want to see more? Book a short call and I'll walk you through further examples on screen.",
+    "bottomTitle": "Have a similar project?"
+  },
+  "process": {
+    "seoTitle": "Our Design Process · ISDE",
+    "seoDescription": "How we take a project from brief to approved drawings: scoping, modelling, review, revisions and delivery.",
+    "heroTitle": "From your brief to approved drawings",
+    "heroLead": "A simple, predictable process, so you always know what's happening and what it costs.",
+    "stepsTitle": "Seven steps, no surprises",
+    "stepsLead": "No work starts until you have approved a written quote with the scope, price and delivery date.",
+    "steps": [
+      {
+        "title": "Send your brief",
+        "text": "Upload whatever you have: sketches, photos, measurements, PDFs or CAD files. Tell us what the part or assembly needs to do and how it will be made."
+      },
+      {
+        "title": "Scope and fixed quote",
+        "text": "We review the files, ask any questions, and send a written quote with the scope, deliverables, price and delivery date."
+      },
+      {
+        "title": "NDA and kick-off",
+        "text": "We sign your NDA (or ours) before any sensitive files are shared, and confirm drawing standards, units and your title block."
+      },
+      {
+        "title": "Design and modelling",
+        "text": "We build the 3D model and share a progress preview so you can catch issues early."
+      },
+      {
+        "title": "Drawings and internal check",
+        "text": "We prepare the drawings and check them against a review checklist covering dimensions, tolerances, notes and the BOM before you see them."
+      },
+      {
+        "title": "Your review and revisions",
+        "text": "You mark up the drawings and we revise. The number of revision rounds is stated in every quote."
+      },
+      {
+        "title": "Final delivery",
+        "text": "You receive native files, PDFs and the exports you need, named and organised for your system."
+      }
+    ],
+    "accept": [
+      "SLDPRT / SLDASM",
+      "STEP",
+      "IGES",
+      "STL",
+      "DWG",
+      "DXF",
+      "PDF",
+      "JPG / PNG photos",
+      "Hand sketches"
+    ],
+    "deliver": [
+      "SolidWorks native",
+      "STEP",
+      "IGES",
+      "DWG",
+      "DXF (laser-ready flat patterns)",
+      "PDF drawings",
+      "Excel BOMs"
+    ],
+    "standards": "We work in metric or imperial units. We follow your company drawing standard and title block where you have one, and ASME Y14.5 for GD&T.",
+    "confidentiality": "Your files are used only for your project. We sign NDAs as standard and share files through secure, access-controlled links. We never publish client work without written permission.",
+    "communication": "We are in Nepal (UTC+5:45). We aim to reply within one working day, by email, WhatsApp or video call. Our day overlaps with Australian afternoons, and European and US clients often find the work has moved forward overnight.",
+    "payment": "Payment terms are set out in each quote. We invoice in USD or AUD, paid by international bank transfer."
+  },
+  "about": {
+    "seoTitle": "About Us · Innovative Sankalp Design & Engineering",
+    "seoDescription": "A mechanical design firm in Kailali, Nepal, founded by a CSWA-certified engineer with Australian industry experience.",
+    "heroTitle": "Engineering from Kailali, built for workshops worldwide.",
+    "storyTitle": "Determination, on every drawing",
+    "story": "Innovative Sankalp Design And Engineering (ISDE) is a registered mechanical design and engineering company based in Attariya, Kailali, in Nepal's Sudurpashchim Province. \"Sankalp\" means determination, a firm commitment to finish what you start. That is how we approach every drawing.\n\nWe started ISDE because good mechanical design shouldn't depend on where the engineer sits. Today's tools let a well-trained engineer in Nepal deliver the same quality of model and drawing as one down the road from your workshop, with direct communication, at a fair price.",
+    "mission": "To give manufacturers, fabricators and product developers accurate, buildable mechanical designs and clear documentation, delivered remotely with care and honesty.",
+    "vision": "To become a trusted engineering design partner for international clients, and to build a strong base of mechanical design skills in Far-Western Nepal.",
+    "values": [
+      {
+        "title": "Accuracy first",
+        "text": "A drawing is only useful if the part fits. We check before we send."
+      },
+      {
+        "title": "Clear communication",
+        "text": "Plain answers, regular updates and no surprises on price or timing."
+      },
+      {
+        "title": "Confidentiality",
+        "text": "Your designs belong to you. NDAs are standard, not optional."
+      },
+      {
+        "title": "Practical design",
+        "text": "We design for how things are actually made: cutting, bending, welding and machining."
+      }
+    ],
+    "founderPhoto": "",
+    "founderName": "Surendra Mahara",
+    "founderRole": "Founder & Director",
+    "founderBio": "I'm a mechanical design engineer and a Certified SolidWorks Associate (CSWA), licensed with the Nepal Engineering Council. I graduated with a Gold Medal in Mechanical Engineering (B.Tech) from RK University, Gujarat.\n\nBefore starting ISDE, I worked as a Junior Design Engineer with MGL Group, an Australian-based engineering company. There I learned how drawings are really used on the shop floor, and how much time a clear drawing saves. My core work is SolidWorks 3D modelling, reverse engineering, sheet metal and weldment design, GD&T, fabrication drawings and BOM preparation.\n\n**When you work with ISDE, you work with me directly.**",
+    "founderTags": [
+      "CSWA",
+      "NEC licensed",
+      "B.Tech Mechanical (Gold Medal)",
+      "SolidWorks",
+      "GD&T"
+    ],
+    "registrationTitle": "A registered company you can check",
+    "registrationText": "ISDE is a legally registered private limited company in Nepal. Copies of our registration documents are available on request for vendor registration.",
+    "ctaTitle": "Let's talk about your project",
+    "ctaText": "Send your files and get a clear scope and a fixed price."
+  },
+  "contact": {
+    "seoTitle": "Request a Quote · ISDE",
+    "seoDescription": "Send your sketches, photos or CAD files and get a fixed quote for your mechanical design or drafting project.",
+    "heroTitle": "Tell us about your project",
+    "heroLead": "Fill in the form and share your files. We'll reply within one working day with questions or a fixed quote. Prefer to talk first? Message us on WhatsApp.",
+    "countries": [
+      "Australia",
+      "New Zealand",
+      "Nepal",
+      "India",
+      "United Kingdom",
+      "United States",
+      "Canada",
+      "Germany",
+      "United Arab Emirates",
+      "Other"
+    ],
+    "successMessage": "Thank you, we've received your project. You'll hear from us within one working day. If it's urgent, message us on WhatsApp."
+  },
+  "blogPage": {
+    "seoTitle": "Blog · Mechanical Design Tips · ISDE",
+    "seoDescription": "Practical articles on CAD, drawings, sheet metal, weldments and getting parts made right the first time.",
+    "heroTitle": "Notes from the drawing board",
+    "heroLead": "Practical tips on CAD, drawings and getting parts made right the first time."
+  },
+  "services": [
+    {
+      "slug": "cad-modelling",
+      "order": 1,
+      "title": "3D CAD Modelling",
+      "short": "Accurate SolidWorks parts and assemblies, built to be edited later.",
+      "body": "We build accurate, fully editable SolidWorks parts and assemblies. Models are built with clean feature trees and sensible design intent, so your team can change them later without starting over. We can start from sketches, PDFs, 2D DWG drawings or a verbal brief.",
+      "receive": "SolidWorks part and assembly files, STEP/IGES exports, and rendered images on request.",
+      "onHome": true
+    },
+    {
+      "slug": "manufacturing-drawings",
+      "order": 2,
+      "title": "Manufacturing & Fabrication Drawings",
+      "short": "Dimensioned 2D drawings with GD&T, title blocks and revision control.",
+      "body": "We produce 2D drawings that a machinist or fabricator can work from without phoning you. They include the right views, dimensions, tolerances, GD&T where it matters, notes, title blocks and revision tables.",
+      "receive": "PDF and DWG/DXF drawings, plus native drawing files.",
+      "onHome": true
+    },
+    {
+      "slug": "sheet-metal",
+      "order": 3,
+      "title": "Sheet Metal Design",
+      "short": "Flat patterns, bend allowances and laser-ready DXF files.",
+      "body": "We design sheet metal parts and enclosures with correct bend radii, K-factors and reliefs for your material and press brake. Flat patterns are checked and ready for laser or plasma cutting.",
+      "receive": "3D models, flat pattern DXFs and drawings with bend tables.",
+      "onHome": true
+    },
+    {
+      "slug": "weldment",
+      "order": 4,
+      "title": "Weldment & Structural Frame Design",
+      "short": "Structural frames with cut lists and weld callouts.",
+      "body": "We design frames, skids, stands and structures from standard sections. Each comes with cut lists, mitre and cope details and weld symbols on the drawings.",
+      "receive": "Weldment models, cut lists with lengths and angles, and fabrication drawings.",
+      "onHome": true
+    },
+    {
+      "slug": "reverse-engineering",
+      "order": 5,
+      "title": "Reverse Engineering",
+      "short": "From a physical part, photos or a scan to a clean CAD model.",
+      "body": "You have a part but no drawing. Send the part's measurements, clear photos, a 3D scan or an old worn drawing, and we rebuild it as a clean, editable CAD model and drawing.",
+      "receive": "A CAD model, a manufacturing drawing, and notes on any dimensions we had to assume.",
+      "onHome": true
+    },
+    {
+      "slug": "product-machine-design",
+      "order": 6,
+      "title": "Product & Machine Design",
+      "short": "From concept to a design ready for prototyping.",
+      "body": "We take a product or machine from concept to a design ready for prototyping. That covers layout, part design, fastener and component selection, and design-for-manufacture checks. We also support you through prototyping, design validation and design optimisation.",
+      "receive": "Concept options, a full assembly model, drawings and a BOM.",
+      "onHome": false
+    },
+    {
+      "slug": "bom-documentation",
+      "order": 7,
+      "title": "BOM & Documentation",
+      "short": "Bills of materials and fabrication packs your workshop can follow.",
+      "body": "We prepare bills of materials, part numbering, assembly instructions and fabrication packs, so the whole job is documented in one clear set.",
+      "receive": "BOMs in Excel/PDF and a complete drawing pack.",
+      "onHome": true
+    },
+    {
+      "slug": "drawing-conversion",
+      "order": 8,
+      "title": "Drawing Conversion & Clean-up",
+      "short": "Paper, scans and old DWGs turned into modern CAD.",
+      "body": "We convert paper drawings, scans, PDFs or old 2D DWGs into modern 3D models and standard drawings. We also fix messy existing drawings.",
+      "receive": "Updated CAD files and clean drawings.",
+      "onHome": false
+    }
+  ],
+  "portfolio": [
+    {
+      "slug": "reverse-engineered-housing",
+      "order": 1,
+      "title": "Reverse-engineered housing component",
+      "tags": [
+        "Reverse engineering",
+        "3D CAD modelling",
+        "Manufacturing drawing"
+      ],
+      "problem": "The client needed a replacement for a housing component. No drawing or CAD file existed, only the physical part and measurements.",
+      "did": "We rebuilt the part in SolidWorks from measurements and photos, with careful attention to mating features, hole patterns and wall thicknesses. Where a dimension couldn't be measured with confidence, we flagged it and confirmed it with the client before finalising.",
+      "result": "An editable 3D model and a fully dimensioned manufacturing drawing, ready to quote and make.",
+      "images": []
+    },
+    {
+      "slug": "cnc-mandrel-bent-tube-frame",
+      "order": 2,
+      "title": "CNC mandrel-bent tube frame",
+      "tags": [
+        "3D CAD modelling",
+        "Fabrication drawings"
+      ],
+      "problem": "The client needed a tube frame produced on a CNC mandrel bender, with bends that the tooling could actually make.",
+      "did": "We modelled the frame as a swept tube path, set bend radii to suit the tooling, and checked the spacing between bends. We then prepared drawings with bend data for production.",
+      "result": "A production-ready model and drawing set for the bent tube frame.",
+      "images": []
+    },
+    {
+      "slug": "weldment-frame-cut-list",
+      "order": 3,
+      "title": "Weldment frame with cut list",
+      "tags": [
+        "Weldment design",
+        "Fabrication drawings",
+        "BOM"
+      ],
+      "problem": "The fabricator needed a structural frame they could cut and weld straight from the drawings, without measuring off the model.",
+      "did": "We designed the frame as a SolidWorks weldment from standard sections, with end treatments set for clean fit-up. We generated a cut list with lengths and angles and added weld symbols to the drawings.",
+      "result": "A complete fabrication pack: frame drawings, a cut list and a BOM.",
+      "images": []
+    }
+  ],
+  "faqs": [
+    {
+      "slug": "how-much-does-a-project-cost",
+      "order": 1,
+      "question": "How much does a project cost?",
+      "answer": "Every project gets a fixed quote based on its scope. A single simple part drawing costs much less than a full assembly with a fabrication pack. Send your files and we'll give you an exact price, with no obligation."
+    },
+    {
+      "slug": "how-fast-can-you-deliver",
+      "order": 2,
+      "question": "How fast can you deliver?",
+      "answer": "Simple parts and drawing conversions are often turned around in a few working days. Assemblies and full fabrication packs take longer. The delivery date is written into every quote."
+    },
+    {
+      "slug": "what-if-i-only-have-a-sketch-or-a-photo",
+      "order": 3,
+      "question": "What if I only have a sketch or a photo?",
+      "answer": "That's fine, and very common. We'll ask for a few key measurements and build from there. Any dimension we have to assume is clearly marked for you to confirm."
+    },
+    {
+      "slug": "will-my-designs-stay-confidential",
+      "order": 4,
+      "question": "Will my designs stay confidential?",
+      "answer": "Yes. We sign NDAs as standard, use your files only for your project, and never publish your work without written permission."
+    },
+    {
+      "slug": "which-cad-software-do-you-use",
+      "order": 5,
+      "question": "Which CAD software do you use?",
+      "answer": "SolidWorks, which is our main tool. We deliver neutral formats (STEP, IGES, DWG, DXF), so the files open in almost any CAD system."
+    },
+    {
+      "slug": "how-many-revisions-are-included",
+      "order": 6,
+      "question": "How many revisions are included?",
+      "answer": "The number of revision rounds is stated in every quote. If the brief itself changes, we'll agree any extra work with you before we do it."
+    },
+    {
+      "slug": "how-do-i-pay",
+      "order": 7,
+      "question": "How do I pay?",
+      "answer": "Payment terms are set out in each quote. We invoice in USD or AUD, paid by international bank transfer."
+    },
+    {
+      "slug": "can-you-work-to-our-drawing-standard-and-title-block",
+      "order": 8,
+      "question": "Can you work to our drawing standard and title block?",
+      "answer": "Yes. Send us your template or a sample drawing and we'll match it."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "what-to-send-for-an-accurate-cad-quote",
+      "order": 1,
+      "title": "What to send a CAD designer to get an accurate quote",
+      "description": "A simple checklist of photos, measurements and files that lets a designer price your job properly the first time, without days of back-and-forth.",
+      "date": "2026-11-22",
+      "tags": [
+        "Quoting",
+        "Reverse engineering",
+        "Drawings"
+      ],
+      "coverImage": "",
+      "body": "When someone asks me for a quote, the first thing I need to understand is what \"done\" looks like for them. A vague brief leads to a vague price, and usually to a few days of emails before work can start. A clear brief gets you a fixed price quickly, and it means the drawings come back right the first time.\n\nHere is what I ask clients to send. You don't need all of it. Send what you have, and I'll tell you if anything important is missing.\n\n## 1. Tell me what the part does\n\nOne or two sentences is enough:\n\n- What is it, and where does it fit? *\"A mounting bracket that holds a 2 kW motor to a steel frame.\"*\n- What does it connect to, and what loads does it carry?\n- Is it a new design, a copy of an existing part, or an improvement on one?\n\nThis matters more than people expect. If I know what a part does, I know which dimensions are critical and which can be tolerant.\n\n## 2. Tell me how it will be made\n\nThe manufacturing method changes the whole drawing:\n\n- **Laser cut and folded** sheet metal needs flat patterns, bend radii and K-factors.\n- **Welded frames** need cut lists, end details and weld symbols.\n- **Machined parts** need tolerances and GD&T on the features that matter.\n- **3D printed** parts need very different detail again.\n\nIf you already have a fabricator or machine shop, tell me who they are and what they prefer to receive (PDF, DXF, STEP). I'll match their format.\n\n## 3. Send what you have, in any form\n\nAll of these are useful starting points:\n\n- **Existing CAD files:** STEP, IGES, SolidWorks, DWG or DXF.\n- **Old drawings**, even scanned paper or a phone photo of a worn print.\n- **Hand sketches** with rough dimensions. They don't need to be neat.\n- **Photos of the physical part.**\n\n## 4. For copying an existing part: good photos and key measurements\n\nIf you're asking me to reverse engineer a part, photos and measurements make the biggest difference to accuracy:\n\n- Take photos **square-on** to each face, plus one or two angled views.\n- Put a **ruler or tape measure** in the shot for scale.\n- Measure the **critical dimensions** with calipers: hole sizes, hole spacings, overall sizes, and wall or plate thickness.\n- Note anything you can't measure, like a hidden internal feature. I'll flag every assumed dimension on the drawing so you can confirm it.\n\n## 5. Quantity and deadline\n\n- **How many** are you making? One prototype and 500 production parts need different levels of detail.\n- **When** do you need the drawings? A real date helps me give you a firm delivery date in the quote.\n\n## 6. Your standards, if you have them\n\nIf your company has a drawing template, title block or drafting standard, send a sample drawing. I'll match it, so the new drawings sit neatly alongside your existing ones.\n\n## A quick checklist\n\n> What it does · how it will be made · existing files, sketches or photos · key measurements · quantity · deadline · your drawing template (if any)\n\nIf your files are confidential, ask me for an NDA first. I'm happy to sign yours, or you can use [our mutual NDA](/ISDE-Mutual-NDA.pdf).\n\nWhen you're ready, [send your project through the quote form](/contact) and I'll come back with questions or a fixed price."
+    }
+  ]
+}

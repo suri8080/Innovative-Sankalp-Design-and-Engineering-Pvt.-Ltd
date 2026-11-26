@@ -117,10 +117,11 @@ p { margin: 0 0 1em; }
 .nav a { font-family: var(--font-head); font-weight: 500; font-size: 1.02rem; color: var(--ink); text-decoration: none; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--blue-deep); }
 .nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--orange); }
+.nav .portal-link { font-size: 0.92rem; color: var(--steel); }
 .nav .btn { padding: 9px 18px; font-size: 0.98rem; color: var(--white); box-shadow: none; }
 .menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--navy); cursor: pointer; }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .menu-toggle { display: block; }
   .nav {
     position: absolute; top: 74px; left: 0; right: 0;
@@ -229,3 +230,14 @@ a.card:hover { border-color: var(--blue); box-shadow: 0 10px 30px rgba(11,35,64,
 
 /* Labels on dark/blueprint backgrounds */
 .grid-bg .label { color: #8cc8ea; }
+
+/* Blog article text */
+.prose { max-width: 72ch; font-size: 1.06rem; }
+.prose h2 { font-size: 1.6rem; margin-top: 1.8em; }
+.prose h3 { font-size: 1.25rem; margin-top: 1.5em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li { margin-bottom: 0.4em; }
+.prose blockquote { border-left: 3px solid var(--orange); margin: 1.5em 0; padding: 0.2em 0 0.2em 1.2em; color: var(--steel); }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--paper); padding: 2px 5px; border-radius: 3px; }
+.prose img { border-radius: var(--radius); border: 1px solid var(--line); margin: 1.5em 0; }
+.post-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--steel); letter-spacing: 0.04em; }

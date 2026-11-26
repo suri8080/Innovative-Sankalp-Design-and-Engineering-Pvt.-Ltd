@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getContent, md } from '../../lib/content.js';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return c.posts.map((post) => ({ params: { slug: post.slug }, props: { slug: post.slug } }));
+}
+
+// Look the article up again so live preview (npm run dev) shows the latest edit
+const c = await getContent();
+const post = c.posts.find((p) => p.slug === Astro.params.slug);
+if (!post) return Astro.redirect('/blog');
+const fmt = (d) => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+<Base title={`${post.title} · ISDE Blog`} description={post.description}>
+  <section class="page-hero grid-bg">
+    <div class="wrap">
+      <span class="label">Blog · {fmt(post.date)}</span>
+      <h1 style="max-width:24ch">{post.title}</h1>
+      <p class="lead">{post.description}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {post.coverImage && <img src={post.coverImage} alt="" class="cover" />}
+      <article class="prose" set:html={md(post.body)} />
+      <p style="margin-top:40px"><a href="/blog">← All articles</a></p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .cover { max-width: 820px; width: 100%; border-radius: var(--radius); margin-bottom: 32px; }
+</style>

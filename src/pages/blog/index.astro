@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getContent } from '../../lib/content.js';
+
+const c = await getContent();
+const pg = c.blogPage;
+const fmt = (d) => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+<Base title={pg.seoTitle} description={pg.seoDescription}>
+  <PageHero label="Blog" title={pg.heroTitle} lead={pg.heroLead} />
+  <section class="section">
+    <div class="wrap">
+      {c.posts.length === 0 && <p>Articles coming soon.</p>}
+      <div class="post-list">
+        {c.posts.map((p) => (
+          <a class="card post-card" href={`/blog/${p.slug}`}>
+            {p.coverImage && <img src={p.coverImage} alt="" loading="lazy" class="cover" />}
+            <span class="post-meta">{fmt(p.date)}{p.tags?.length > 0 && ` · ${p.tags.join(' · ')}`}</span>
+            <h2>{p.title}</h2>
+            <p>{p.description}</p>
+            <span class="read">Read article →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .post-list { display: grid; gap: 20px; max-width: 820px; }
+  .post-card h2 { font-size: 1.55rem; margin: 8px 0 10px; }
+  .post-card p { color: var(--steel); }
+  .cover { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; margin-bottom: 16px; }
+  .read { display: inline-block; margin-top: 12px; font-family: var(--font-head); font-weight: 600; color: var(--blue-deep); }
+</style>
